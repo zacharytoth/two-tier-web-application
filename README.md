@@ -73,7 +73,7 @@ docker push tzeki2005/python-homework:2.0
 A kézi telepítéshez használt manifestek a `k8s/` mappában találhatók. Lokális Docker Desktop Kubernetes klaszteren (`desktop-control-plane`, `v1.36.1`) a metrikákhoz és a HPA-hoz először telepíteni kell a Metrics Servert, és hozzáadni a `--kubelet-insecure-tls` argumentumot:
 
 ```bash
-kubectl apply -f [https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml](https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml)
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
 kubectl patch deployment metrics-server -n kube-system --type='json' \
   -p='[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--kubelet-insecure-tls"}]'
 ```
