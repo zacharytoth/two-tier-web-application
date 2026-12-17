@@ -1,0 +1,57 @@
+namespace: lrm2f8
+
+backend:
+  name: python-backend
+  replicas: 2
+  image:
+    repository: tzeki2005/python-homework
+    tag: "2.0"
+  service:
+    port: 8080
+    targetPort: 5000
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+      
+hpa:
+  name: python-hpa
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+frontend:
+  name: nginx-frontend
+  replicas: 1
+  image: nginx:alpine
+  service:
+    port: 80
+    targetPort: 80
+    nodePort: 32267
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "250m"
+      memory: "128Mi"
+
+loadGenerator:
+  name: python-load-generator
+  replicas: 1
+  config:
+    backendUrl: "http://python-backend:8080"
+    requestInterval: "5"
+    computeDuration: "5"
+    concurrentRequests: "3"
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
+
