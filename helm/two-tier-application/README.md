@@ -1,6 +1,6 @@
 # Two-Tier Web Application - Helm Chart
 
-Ez a Helm chart a kétrétegű Kubernetes webalkalmazás (Nginx frontend, Python Flask backend, terhelésgenerátor és HPA) összes erőforrását csomagolja és telepíti az `lrm2f8` namespace-be.
+A Helm chart a kétrétegű Kubernetes webalkalmazás (Nginx frontend, Python Flask backend, terhelésgenerátor és HPA) összes erőforrását csomagolja és telepíti az `lrm2f8` namespace-be.
 
 ## Előfeltételek
 

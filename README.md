@@ -1,4 +1,5 @@
-# Two-Tier Web Application (Nginx, Python, Kubernetes HPA, Helm)
+# A Two-Tier Web Application with Nginx, Python, Kubernetes HPA and Helm
+Tóth Zachary - LRM2F8
 
 Namespace: `lrm2f8` | Klaszter: Docker Desktop Kubernetes (`v1.36.1`) | Repo: https://github.com/zacharytoth/two-tier-web-application
 
