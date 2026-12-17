@@ -8,13 +8,13 @@ import requests
 
 app = Flask(__name__)
 
-APP_VERSION = "1.0"
+APP_VERSION = "2.0"
 
 
 @app.route("/api/message")
 def get_message():
     return jsonify({
-        "message": "Hello world from python!:-)",
+        "message": "Hello world from python!:-) VERSION 2.0",
         "application": "Kubernetes homework"
     })
 

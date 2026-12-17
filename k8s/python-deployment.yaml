@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: python-backend
-          image: tzeki2005/python-homework:1.0
+          image: tzeki2005/python-homework:2.0
           ports:
             - containerPort: 5000
           env:
